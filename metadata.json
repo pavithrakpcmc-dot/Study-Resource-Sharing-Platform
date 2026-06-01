@@ -1,0 +1,6 @@
+{
+  "name": "Study Resource Sharing Platform",
+  "description": "A platform for students to upload, share, and download study resources like notes, PDFs, and links with administrative controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

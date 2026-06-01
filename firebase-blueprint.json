@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User profile containing roles and metadata.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The user's full name"
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "admin"],
+          "description": "The user's access level role"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation timestamp"
+        }
+      },
+      "required": ["name", "email", "role", "createdAt"]
+    },
+    "resource": {
+      "title": "Resource",
+      "description": "A study resource sheet containing title, subject, uploader, and file/link contents.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Short title of the resource"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject or course name (e.g. Mathematics, Computer Science)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief description of the study material"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["pdf", "note", "link"],
+          "description": "Format of the shared resource"
+        },
+        "content": {
+          "type": "string",
+          "description": "Note content, URL, or base64 resource bytes"
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Original file name if uploaded"
+        },
+        "uploaderId": {
+          "type": "string",
+          "description": "UID of the user who uploaded the file"
+        },
+        "uploaderName": {
+          "type": "string",
+          "description": "Display name of the uploader"
+        },
+        "uploaderEmail": {
+          "type": "string",
+          "description": "Email address of the uploader"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Submission timestamp"
+        },
+        "downloadsCount": {
+          "type": "number",
+          "description": "Count of resource downloads/views"
+        }
+      },
+      "required": ["title", "subject", "description", "type", "content", "uploaderId", "uploaderName", "uploaderEmail", "createdAt", "downloadsCount"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/user"
+      },
+      "description": "User accounts with roles mapping"
+    },
+    "resources/{resourceId}": {
+      "schema": {
+        "$ref": "#/entities/resource"
+      },
+      "description": "Database of all shared study resources"
+    }
+  }
+}
